@@ -1,0 +1,21 @@
+.thermo-card { border-radius: var(--radius-m); }
+.thermo-card.is-heating {
+  background:
+    radial-gradient(80% 140% at 0% 50%, color-mix(in srgb, var(--tone) 22%, transparent), transparent 70%),
+    var(--glass-bg);
+}
+.thermo-card-head { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px 8px 12px; cursor: pointer; }
+.thermo-card-head:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: inherit; }
+.thermo-card-icon {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--pressed); color: var(--label-2);
+}
+.thermo-card.is-heating .thermo-card-icon { background: var(--tone); color: #fff; }
+.thermo-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.thermo-card-name { font-size: 16px; font-weight: 600; }
+.thermo-card-status { font-size: 13px; color: var(--label-2); }
+.thermo-card-caret { flex: none; color: var(--label-3); transition: transform 0.3s ease; }
+.thermo-card.is-open .thermo-card-caret { transform: rotate(180deg); }
+
+.thermo-card-body { display: flex; flex-direction: column; gap: 14px; padding: 0 14px 16px; animation: thermo-open 0.35s ease; }
+@keyframes thermo-open { from { opacity: 0; transform: translateY(-8px); } }

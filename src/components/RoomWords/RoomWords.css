@@ -1,0 +1,14 @@
+.room-words { padding: 20px 4px; border-top: 0.5px solid var(--label-3); }
+.room-words-head { display: flex; align-items: baseline; justify-content: space-between; }
+.room-words h2 { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: var(--label-2); transition: color 0.3s ease; }
+.room-words.has-on h2 { color: var(--label); }
+.room-words-temp { font-family: var(--font-display); font-size: 26px; font-weight: 300; color: var(--label-2); font-variant-numeric: tabular-nums; }
+.room-words-list { margin: 8px 0 0; font-size: 21px; line-height: 1.6; }
+.room-words-word {
+  border: 0; background: none; padding: 0; font: inherit; font-weight: 500; cursor: pointer;
+  color: var(--label-3); transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+.room-words-word.is-on { color: var(--label); text-shadow: 0 0 18px color-mix(in srgb, var(--yellow) 85%, transparent); }
+.room-words-word.is-on::after { content: ""; display: block; height: 3px; margin-top: -4px; border-radius: 3px; background: var(--yellow); }
+.room-words-word:disabled { text-decoration: line-through; cursor: default; }
+.room-words-sep { color: var(--label-3); }

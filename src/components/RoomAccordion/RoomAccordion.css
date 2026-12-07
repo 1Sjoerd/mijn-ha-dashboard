@@ -1,0 +1,35 @@
+.room-accordions { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.room-accordion {
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--kleur) 18%, transparent), transparent 70%),
+    var(--glass-bg);
+  transition: background 0.4s ease;
+}
+.room-accordion.has-on {
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--kleur) var(--sterkte), transparent), transparent 75%),
+    var(--glass-bg);
+}
+.room-accordion.is-open { grid-column: 1 / -1; }
+.room-accordion-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; width: 100%; min-height: 128px;
+  padding: 16px; border: 0; background: none; text-align: left; cursor: pointer; color: var(--label);
+}
+.room-accordion-icon { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: var(--pressed); color: var(--label-2); margin-bottom: auto; flex-basis: 46px; }
+.room-accordion.has-on .room-accordion-icon { background: var(--kleur); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--kleur) 50%, transparent); }
+.room-accordion-text { flex: 1 1 100%; display: flex; flex-direction: column; }
+.room-accordion-name { font-size: 18px; font-weight: 700; }
+.room-accordion-sub { font-size: 13px; color: var(--label-2); }
+.room-accordion-caret { position: absolute; top: 18px; right: 18px; color: var(--label-3); transition: transform 0.3s ease; }
+.room-accordion.is-open .room-accordion-caret { transform: rotate(180deg); }
+.room-accordion.is-open .room-accordion-head { min-height: 0; flex-wrap: nowrap; align-items: center; }
+.room-accordion.is-open .room-accordion-icon { margin: 0; }
+.room-accordion.is-open .room-accordion-text { flex: 1; }
+
+.room-accordion-body { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 14px; animation: room-accordion-in 0.35s ease; }
+@keyframes room-accordion-in { from { opacity: 0; transform: translateY(-8px); } }
+.room-accordion-toggles { display: flex; gap: 16px; padding: 0 4px 4px; }
+.room-accordion-toggles:empty { display: none; }
+.room-accordion-body .lightbar,
+.room-accordion-body .cover-bar { background: var(--pressed); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }

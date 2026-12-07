@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mijn dashboard – testmodus</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; }
+      /* Knop naar de componentengalerij, alleen in de testmodus */
+      .dev-knop {
+        position: fixed; z-index: 1000; top: 8px; left: 50%; transform: translateX(-50%);
+        height: 28px; padding: 0 12px; border: 0; border-radius: 999px;
+        background: rgba(0,0,0,.72); color: #fff; cursor: pointer;
+        font: 600 12px -apple-system, system-ui, sans-serif; white-space: nowrap;
+        box-shadow: 0 4px 16px rgba(0,0,0,.3);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Alleen voor `npm run dev`: draait je dashboard met nepdata, zonder Home Assistant -->
+    <script type="module" src="/src/dev/main.jsx"></script>
+  </body>
+</html>

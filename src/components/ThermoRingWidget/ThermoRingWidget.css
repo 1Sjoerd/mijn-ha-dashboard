@@ -1,0 +1,4 @@
+.widget.thermo-ring-widget { align-items: center; justify-content: space-between; text-align: center; }
+.thermo-ring-widget-value { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.thermo-ring-widget-steps { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 11px; color: var(--label-2); }
+.thermo-ring-widget-steps button { width: 30px; height: 30px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--pressed); cursor: pointer; }

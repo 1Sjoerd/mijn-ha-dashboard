@@ -1,0 +1,51 @@
+.tile {
+  --accent: var(--yellow);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 14px 12px 12px;
+  border-radius: var(--radius-m);
+  text-align: left;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1),
+    background-color 0.25s ease;
+}
+.tile[data-domain="switch"] { --accent: var(--green); }
+.tile[data-domain="fan"] { --accent: var(--teal); }
+
+.tile:active { transform: scale(0.95); }
+.tile:disabled { opacity: 0.45; cursor: default; transform: none; }
+
+.tile-icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--pressed);
+  color: var(--label-2);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.tile-text { display: flex; flex-direction: column; min-width: 0; }
+.tile-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  /* Maximaal twee regels, daarna "…" */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.tile-state { font-size: 13px; color: var(--label-2); }
+
+/* Aan: lichte tegel met gekleurd icoon, zoals de Woning-app van Apple. */
+.tile.is-on { background: var(--tile-on-bg); color: var(--tile-on-label); }
+.tile.is-on .tile-icon { background: var(--accent); color: #fff; }
+.tile.is-on[data-domain="light"] .tile-icon { color: #3a2a00; }
+.tile.is-on .tile-state { color: rgba(0, 0, 0, 0.55); }

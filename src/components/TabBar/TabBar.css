@@ -1,0 +1,57 @@
+.tabbar-wrap {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: max(14px, var(--veilig-onder));
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.tabbar {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  width: min(100%, 400px);
+  height: 64px;
+  padding: 4px;
+  border-radius: 999px;
+}
+
+/* De "lens" die naar het actieve tabblad glijdt. */
+.tabbar-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--count));
+  border-radius: 999px;
+  background: var(--pressed);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+  transform: translateX(calc(100% * var(--index)));
+  transition: transform 0.5s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+.tabbar-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  color: var(--label);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease, transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.tabbar-item:active { transform: scale(0.92); }
+.tabbar-item.is-active { color: var(--blue); }
+.tabbar-item:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }

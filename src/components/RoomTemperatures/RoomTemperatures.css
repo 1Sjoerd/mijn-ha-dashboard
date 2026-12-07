@@ -1,0 +1,8 @@
+.widget.room-temps { gap: 10px; }
+.room-temps-row { display: grid; grid-template-columns: 88px 1fr 44px 40px; align-items: center; gap: 8px; font-size: 14px; }
+.room-temps-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.room-temps-bar { height: 8px; border-radius: 8px; background: var(--pressed); overflow: hidden; }
+.room-temps-bar span { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--blue), var(--orange)); }
+.room-temps-temp { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.room-temps-hum { display: flex; align-items: center; gap: 2px; font-size: 11px; color: var(--blue); }
+.room-temps-foot { margin-top: auto; }

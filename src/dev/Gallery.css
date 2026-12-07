@@ -1,0 +1,14 @@
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+.gallery-item { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gallery-name {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--pressed);
+  color: var(--label-2);
+  font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.gallery-slider { height: 44px; border-radius: 14px; background: var(--pressed); --fill: var(--blue); }
+.gallery-foot { text-align: center; color: var(--label-3); font-size: 12px; }
+.gallery-tabbar { position: relative; height: 96px; }
+.gallery-tabbar .tabbar-wrap { bottom: 8px; }

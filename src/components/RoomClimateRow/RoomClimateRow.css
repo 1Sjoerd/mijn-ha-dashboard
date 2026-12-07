@@ -1,0 +1,7 @@
+.room-climate { display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 18px; border-radius: var(--radius-m); }
+.room-climate-text { display: flex; flex-direction: column; width: 92px; flex: none; }
+.room-climate-name { font-size: 14px; color: var(--label-2); font-weight: 500; }
+.room-climate-temp { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.room-climate-chart { flex: 1; min-width: 0; }
+.room-climate-ring { font-size: 12px; }
+.room-climate-leeg { width: 44px; flex: none; }

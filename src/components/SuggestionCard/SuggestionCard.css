@@ -1,0 +1,16 @@
+.suggestion-card {
+  padding: 18px 18px 16px; border-radius: 30px;
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--purple) 35%, transparent), transparent 60%),
+    radial-gradient(80% 100% at 0% 100%, color-mix(in srgb, var(--blue) 30%, transparent), transparent 60%),
+    var(--glass-bg);
+}
+.suggestion-card-kicker { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--purple); }
+.suggestion-card h1 { margin: 6px 0 4px; font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.suggestion-card p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--label-2); }
+.suggestion-card-cta {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; height: 42px; padding: 0 18px;
+  border: 0; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 600; font-size: 15px; cursor: pointer;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--blue) 40%, transparent);
+}
+.suggestion-card-cta:active { transform: scale(0.96); }

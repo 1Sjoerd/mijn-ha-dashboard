@@ -1,0 +1,94 @@
+/* Ontwerp-tokens: kleuren, glas, vormen. Licht en donker volgen de instelling van je toestel.
+   Kleuren zijn de systeemkleuren van iOS. */
+:host {
+  display: block;
+  height: 100%;
+  color-scheme: light dark;
+
+  /* Veilige zones (inkeping, klok, thuisbalk). De HA-app op de iPhone geeft de juiste maten door via
+     --safe-area-inset-*; de waarde van de browser zelf (env) klopt in de app niet altijd.
+     Links/rechts: Home Assistant zegt zelf of de zijbalk er al ruimte voor maakt. */
+  --veilig-boven: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --veilig-onder: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --veilig-links: var(--safe-area-content-inset-left, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)));
+  --veilig-rechts: var(--safe-area-content-inset-right, var(--safe-area-inset-right, env(safe-area-inset-right, 0px)));
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+
+  --radius-xl: 30px;
+  --radius-l: 24px;
+  --radius-m: 18px;
+  --gap: 12px;
+
+  --blue: #007aff;
+  --yellow: #ffcc00;
+  --orange: #ff9500;
+  --green: #34c759;
+  --teal: #30b0c7;
+  --red: #ff3b30;
+  --gray: #8e8e93;
+  --purple: #af52de;
+  --pink: #ff2d55;
+  --indigo: #5856d6;
+
+  --label: rgba(0, 0, 0, 0.88);
+  --label-2: rgba(60, 60, 67, 0.62);
+  --label-3: rgba(60, 60, 67, 0.32);
+
+  /* Liquid glass */
+  --glass-bg: rgba(255, 255, 255, 0.42);
+  --glass-bg-strong: rgba(255, 255, 255, 0.68);
+  --glass-edge: rgba(255, 255, 255, 0.7);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-sheen: rgba(255, 255, 255, 0.45);
+  --glass-shadow: 0 10px 30px rgba(20, 30, 60, 0.1), 0 1px 3px rgba(20, 30, 60, 0.06);
+  --glass-blur: 22px;
+  --pressed: rgba(0, 0, 0, 0.06);
+
+  --tile-on-bg: rgba(255, 255, 255, 0.94);
+  --tile-on-label: #000;
+
+  --wallpaper:
+    radial-gradient(60% 45% at 10% 5%, #ffd7a8 0%, transparent 70%),
+    radial-gradient(55% 45% at 95% 15%, #a9d1ff 0%, transparent 70%),
+    radial-gradient(70% 50% at 70% 95%, #d6c4ff 0%, transparent 70%),
+    radial-gradient(50% 40% at 0% 80%, #b8f0dc 0%, transparent 70%),
+    #eef0f6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --blue: #0a84ff;
+    --yellow: #ffd60a;
+    --orange: #ff9f0a;
+    --green: #30d158;
+    --teal: #40c8e0;
+    --red: #ff453a;
+    --purple: #bf5af2;
+    --pink: #ff375f;
+    --indigo: #5e5ce6;
+
+    --label: rgba(255, 255, 255, 0.94);
+    --label-2: rgba(235, 235, 245, 0.62);
+    --label-3: rgba(235, 235, 245, 0.3);
+
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-bg-strong: rgba(40, 40, 46, 0.72);
+    --glass-edge: rgba(255, 255, 255, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.28);
+    --glass-sheen: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --pressed: rgba(255, 255, 255, 0.1);
+
+    --tile-on-bg: rgba(255, 255, 255, 0.9);
+    --tile-on-label: #000;
+
+    --wallpaper:
+      radial-gradient(60% 45% at 10% 5%, #4a2a12 0%, transparent 70%),
+      radial-gradient(55% 45% at 95% 15%, #0f3260 0%, transparent 70%),
+      radial-gradient(70% 50% at 70% 95%, #33215e 0%, transparent 70%),
+      radial-gradient(50% 40% at 0% 80%, #0e3b31 0%, transparent 70%),
+      #050507;
+  }
+}

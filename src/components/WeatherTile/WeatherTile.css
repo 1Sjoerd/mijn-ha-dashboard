@@ -1,0 +1,4 @@
+.widget.weather-tile { padding: 16px; background: linear-gradient(160deg, color-mix(in srgb, var(--blue) 45%, transparent), transparent 80%), var(--glass-bg); }
+.weather-tile-icon { color: var(--yellow); margin-bottom: auto; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2)); }
+.weather-tile-meta { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; color: var(--label-2); }
+.weather-tile-meta svg:nth-of-type(2) { margin-left: 8px; }

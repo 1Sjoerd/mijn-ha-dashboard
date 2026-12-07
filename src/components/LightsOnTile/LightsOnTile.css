@@ -1,0 +1,3 @@
+.widget.lights-on-tile { position: relative; justify-content: flex-end; padding: 16px; background: radial-gradient(90% 70% at 20% 10%, color-mix(in srgb, var(--yellow) 40%, transparent), transparent), var(--glass-bg); }
+.lights-on-tile-off { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--label); color: #fff; cursor: pointer; }
+@media (prefers-color-scheme: dark) { .lights-on-tile-off { color: #000; } }

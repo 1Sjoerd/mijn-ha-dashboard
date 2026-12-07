@@ -1,0 +1,7 @@
+.active-devices { display: flex; flex-wrap: wrap; gap: 8px; }
+.active-devices-pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 12px; border: 0; border-radius: 999px;
+  background: var(--tile-on-bg); color: var(--tile-on-label); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.active-devices-pill svg:first-child { color: var(--orange); }
+.active-devices-x { opacity: 0.4; }

@@ -1,0 +1,6 @@
+.filter-chips button {
+  flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--pressed);
+  font-size: 14px; font-weight: 600; cursor: pointer; color: var(--label);
+}
+.filter-chips button.is-active { background: var(--label); color: #fff; }
+@media (prefers-color-scheme: dark) { .filter-chips button.is-active { color: #000; } }

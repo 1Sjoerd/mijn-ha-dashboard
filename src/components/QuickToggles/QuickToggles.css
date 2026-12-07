@@ -1,0 +1,2 @@
+.widget.quick-toggles { flex-direction: row; align-items: center; justify-content: space-around; gap: 4px; }
+.widget.quick-toggles .round-toggle { flex: 1; }

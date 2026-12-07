@@ -1,0 +1,2 @@
+.widget.energy-widget { align-items: center; justify-content: center; gap: 2px; text-align: center; }
+.energy-widget-watt { margin-top: 8px; font-family: var(--font-display); font-size: 22px; font-weight: 600; }

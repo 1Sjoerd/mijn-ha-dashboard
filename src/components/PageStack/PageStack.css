@@ -1,0 +1,73 @@
+.page-stack { position: absolute; inset: 0; overflow: hidden; }
+
+/* Elke pagina heeft zijn eigen achtergrond, zodat hij als een vel over de vorige schuift. */
+.page-stack-item {
+  position: absolute;
+  inset: 0;
+  background: var(--wallpaper);
+  will-change: transform;
+}
+.page-stack-item.is-hidden { visibility: hidden; }
+
+/* Donkere waas over de pagina die eronder schuift. */
+.page-stack-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Heen: nieuwe pagina komt van rechts, de oude schuift 30% mee naar links. */
+.page-stack-item.is-entering {
+  z-index: 2;
+  animation: stack-in 0.5s cubic-bezier(0.32, 0.72, 0, 1) both;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.25);
+}
+.page-stack-item.is-covered { z-index: 1; animation: stack-cover 0.5s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.page-stack-item.is-covered::after { animation: stack-dim 0.5s cubic-bezier(0.32, 0.72, 0, 1) both; }
+
+/* Terug: bovenste pagina schuift naar rechts weg, de vorige komt van links terug. */
+.page-stack-item.is-leaving {
+  z-index: 2;
+  pointer-events: none;
+  animation: stack-out 0.5s cubic-bezier(0.32, 0.72, 0, 1) both;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.25);
+}
+.page-stack-item.is-revealed { z-index: 1; animation: stack-reveal 0.5s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.page-stack-item.is-revealed::after { animation: stack-undim 0.5s cubic-bezier(0.32, 0.72, 0, 1) both; }
+
+@keyframes stack-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes stack-out { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes stack-cover { from { transform: none; } to { transform: translateX(-30%); } }
+@keyframes stack-reveal { from { transform: translateX(-30%); } to { transform: none; } }
+@keyframes stack-dim { from { opacity: 0; } to { opacity: 0.25; } }
+@keyframes stack-undim { from { opacity: 0.25; } to { opacity: 0; } }
+
+/* Terugvegen: de pagina volgt je vinger (positie wordt vanuit PageStack.jsx gezet). */
+.page-stack-item.is-dragging { z-index: 2; box-shadow: -10px 0 40px rgba(0, 0, 0, 0.25); }
+.page-stack-item.is-peeking { z-index: 1; }
+.page-stack-item.is-peeking::after {
+  opacity: var(--dim, 0.25);
+  transition: opacity var(--dim-duur, 0ms) cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Smalle strook langs de linkerrand waar je mee terugveegt. Begint onder de bovenbalk,
+   zodat de terugknop linksboven gewoon te tikken blijft. */
+.page-stack-edge {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  top: calc(var(--veilig-boven) + 64px);
+  bottom: 0;
+  width: max(20px, var(--veilig-links));
+  touch-action: none;
+  cursor: grab;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-stack-item { animation: none !important; }
+  .page-stack-item::after { animation: none !important; }
+}

@@ -1,0 +1,18 @@
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: var(--radius-l);
+  min-height: 112px;
+}
+.stat-card-icon { color: var(--tone); margin-bottom: auto; }
+.stat-card-value {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-card-label { font-size: 13px; color: var(--label-2); }

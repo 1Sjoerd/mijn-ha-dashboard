@@ -1,0 +1,9 @@
+.media-widget { display: flex; gap: 14px; align-items: stretch; min-height: 150px; padding: 14px; border-radius: 24px; }
+.media-widget-art { flex: none; aspect-ratio: 1; height: auto; align-self: stretch; border-radius: 16px; background: linear-gradient(135deg, var(--pink), var(--orange) 55%, var(--yellow)); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+.media-widget-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.media-widget-source { font-size: 12px; font-weight: 600; color: var(--label-2); }
+.media-widget-title { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.media-widget-artist { font-size: 12px; color: var(--label-2); }
+.media-widget-ctrl { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.media-widget-ctrl button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; }
+.media-widget-ctrl button:active { background: var(--pressed); }

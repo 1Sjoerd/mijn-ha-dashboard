@@ -1,0 +1,115 @@
+.home-hero h1 { margin: 0; font-family: var(--font-display); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.home-hero h1 span { color: var(--label-2); }
+.home-hero p { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 16px; font-weight: 500; color: var(--label-2); }
+.home-hero p svg { color: var(--orange); }
+
+.home-rail {
+  position: relative; /* nodig om kaartposities te meten */
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Een scrollrij knipt alles af wat buiten de rij valt. Daarom extra binnenruimte
+     (en evenveel negatieve marge) zodat de gloed onder de gekozen kaart past. */
+  margin: -14px -16px -48px;
+  padding: 14px 16px 48px;
+  scroll-padding: 0 16px;
+}
+.home-rail::-webkit-scrollbar { display: none; }
+
+.home-card {
+  flex: 0 0 min(82%, 340px);
+  scroll-snap-align: start; /* elke kaart begint links, gelijk met de rest van de inhoud */
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  padding: 20px;
+  border-radius: 34px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--tint) 45%, transparent), transparent 70%),
+    var(--glass-bg);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.3s ease, box-shadow 0.3s ease;
+}
+.home-card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.home-card-icon { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; background: var(--tint); color: #fff; box-shadow: 0 6px 16px color-mix(in srgb, var(--tint) 45%, transparent); }
+.home-card-temp { display: flex; align-items: center; gap: 4px; font-family: var(--font-display); font-size: 28px; font-weight: 300; letter-spacing: -0.03em; }
+.home-flame { color: var(--orange); }
+.home-card h2 { margin: auto 0 0; font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.home-card p { margin: 2px 0 16px; font-size: 14px; color: var(--label-2); }
+.home-card-toggles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.home-more { margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--label-2); text-align: center; }
+
+.home-dots { display: flex; justify-content: center; gap: 8px; margin-top: -14px; }
+.home-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: var(--label-3); cursor: pointer; transition: width 0.3s ease, background-color 0.3s ease; }
+.home-dots button[aria-selected="true"] { width: 22px; background: var(--label); }
+
+.home-list { display: flex; flex-direction: column; gap: 10px; }
+.home-row { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 16px 0 18px; border-radius: var(--radius-m); font-size: 16px; font-weight: 600; }
+
+.home-scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.home-block { margin: 6px 0; }
+.home-subtitle { margin: 0 4px 8px; font-size: 15px; font-weight: 600; color: var(--label-2); }
+
+/* De gekozen kamer valt op; de andere kaarten wijken iets terug (zoals de kaarten in Wallet/Weer). */
+.home-card:not(.is-active) { transform: scale(0.95); opacity: 0.72; }
+.home-card.is-active {
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 0 0 1.5px color-mix(in srgb, var(--tint) 55%, var(--glass-edge)),
+    0 16px 40px -14px color-mix(in srgb, var(--tint) 55%, transparent);
+}
+
+/* Achtergrond in de kleur van de gekozen kamer, in plaats van de veelkleurige standaardachtergrond.
+   Drie lagen van dezelfde kleur: een rustige basis, een gloed rechtsboven en een zachtere linksonder.
+   Alleen achtergrondkleuren veranderen (de vormen liggen vast in een masker), zodat de overgang
+   tussen kamers vloeiend verloopt. */
+.home-sfeer,
+.home-sfeer::before,
+.home-sfeer::after {
+  position: absolute;
+  inset: 0;
+  transition: background-color 0.7s ease;
+}
+.home-sfeer { background-color: color-mix(in srgb, var(--sfeer) 16%, #f2f2f7); }
+.home-sfeer::before,
+.home-sfeer::after { content: ""; }
+.home-sfeer::before {
+  background-color: color-mix(in srgb, var(--sfeer) 42%, #fff);
+  -webkit-mask-image: radial-gradient(75% 55% at 90% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(75% 55% at 90% 0%, #000 0%, transparent 72%);
+}
+.home-sfeer::after {
+  background-color: color-mix(in srgb, var(--sfeer) 30%, #fff);
+  -webkit-mask-image: radial-gradient(70% 50% at 0% 95%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(70% 50% at 0% 95%, #000 0%, transparent 70%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .home-sfeer { background-color: color-mix(in srgb, var(--sfeer) 12%, #050507); }
+  .home-sfeer::before { background-color: color-mix(in srgb, var(--sfeer) 38%, #050507); }
+  .home-sfeer::after { background-color: color-mix(in srgb, var(--sfeer) 22%, #050507); }
+}
+
+/* Kleur van de gekozen kamer in de onderdelen.
+   Safari op de iPhone ververst de vervaging achter glas (backdrop-filter) niet altijd als de kleur
+   eronder wisselt; dan bleven onderdelen in de kleur van de vorige kamer hangen. Achter de onderdelen
+   op deze pagina zit alleen de egale kamerkleur, dus vervagen voegt niets toe: hier staat het uit.
+   De onderdelen laten de achtergrond nu gewoon doorschijnen en krijgen zelf een vleugje kamerkleur,
+   zodat ze altijd direct meekleuren. (De knoppen in de bovenbalk houden hun vervaging.) */
+.home-wrap { position: absolute; inset: 0; }
+.home-wrap .page-content :is(.glass, .lightbar, .scene-btn, .cover-bar, .round-toggle-btn) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.home-wrap .page-content :is(.glass:not(.home-card), .scene-btn, .cover-bar),
+.home-wrap .page-content .lightbar:not(.light-card .lightbar) {
+  background-color: color-mix(in srgb, var(--sfeer) 18%, var(--glass-bg));
+  transition: background-color 0.7s ease, box-shadow 0.4s ease, transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.home-leeg { margin: 4px 4px 0; font-size: 15px; color: var(--label-2); }
+
+/* Extra onderdelen zonder eigen glas (klok, wie is er thuis) */
+.onderdeel-los { padding: 16px; border-radius: var(--radius-l); }

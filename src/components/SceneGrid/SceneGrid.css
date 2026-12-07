@@ -1,0 +1,5 @@
+.widget.scene-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; padding: 8px; }
+.scene-grid-btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; min-width: 0; padding: 10px; border: 0; border-radius: 18px; background: var(--pressed); cursor: pointer; font-size: 13px; font-weight: 600; text-align: left; color: var(--label); transition: transform 0.2s ease; }
+.scene-grid-btn:active { transform: scale(0.94); }
+.scene-grid-btn svg { color: var(--indigo); }
+.scene-grid-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }

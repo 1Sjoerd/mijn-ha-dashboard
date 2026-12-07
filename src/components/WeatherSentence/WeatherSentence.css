@@ -1,0 +1,4 @@
+.weather-sentence { padding-bottom: 12px; }
+.weather-sentence-greet { margin: 0 0 6px; font-size: 17px; font-weight: 600; color: var(--label-2); }
+.weather-sentence h1 { margin: 0; font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
+.weather-sentence em { font-style: normal; color: var(--orange); }

@@ -1,0 +1,13 @@
+.entity-rows { border-radius: var(--radius-m); overflow: hidden; }
+.entity-row { position: relative; }
+.entity-row + .entity-row::before { content: ""; position: absolute; top: 0; left: 58px; right: 0; height: 0.5px; background: var(--label-3); }
+.entity-row-main { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; }
+.entity-row-main[role="button"] { cursor: pointer; }
+.entity-row-main[role="button"]:active { background: var(--pressed); }
+.entity-row-icon { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; }
+.entity-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.entity-row-name { font-size: 16px; }
+.entity-row-status { font-size: 13px; color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entity-row-extra { display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 16px 58px; animation: entity-row-open 0.3s ease; }
+@keyframes entity-row-open { from { opacity: 0; transform: translateY(-6px); } }
+.entity-row-slider { height: 30px; --fill: var(--orange); }

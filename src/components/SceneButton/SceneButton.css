@@ -1,0 +1,38 @@
+.scene-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 64px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.scene-btn:active { transform: scale(0.95); }
+.scene-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.scene-btn-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: #fff;
+  transition: background-color 0.25s ease, transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.scene-btn.is-done .scene-btn-icon { background: var(--green); transform: scale(1.08); }
+.scene-btn-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.scene-btn-compact { height: 46px; gap: 8px; padding: 0 12px 0 6px; font-size: 14px; }
+.scene-btn-compact .scene-btn-icon { width: 34px; height: 34px; }

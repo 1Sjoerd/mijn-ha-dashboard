@@ -1,0 +1,28 @@
+.room-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 118px;
+  padding: 14px;
+  border-radius: var(--radius-l);
+  text-align: left;
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.room-card:active { transform: scale(0.96); }
+
+.room-card-top { display: flex; width: 100%; justify-content: space-between; margin-bottom: auto; }
+.room-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--pressed);
+  color: var(--label-2);
+}
+.room-card.has-on .room-card-icon { background: var(--yellow); color: #3a2a00; }
+.room-card-chevron { color: var(--label-3); }
+
+.room-card-name { margin-top: 12px; font-size: 16px; font-weight: 600; }
+.room-card-details { font-size: 13px; color: var(--label-2); }

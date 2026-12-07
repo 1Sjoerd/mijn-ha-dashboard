@@ -1,0 +1,10 @@
+.presence-avatars { display: flex; }
+.presence-avatar {
+  width: 40px; height: 40px; margin-right: -8px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 14px; font-weight: 700;
+  background: var(--gray); color: #fff; box-shadow: 0 0 0 3px var(--glass-bg-strong);
+  filter: grayscale(1); opacity: 0.6;
+}
+.presence-avatar.is-home { background: linear-gradient(135deg, var(--teal), var(--blue)); filter: none; opacity: 1; }
+.presence-avatar.is-home:nth-child(2n) { background: linear-gradient(135deg, var(--pink), var(--orange)); }
+.presence-text { margin: 8px 0 0; color: var(--label-2); font-size: 15px; }
