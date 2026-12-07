@@ -1,8 +1,7 @@
 # Mijn HA-dashboard
 
 Een eigen dashboard voor Home Assistant, gebouwd in React, in de stijl van iOS (glas, grote kaarten,
-vegen tussen kamers). Het draait als gewone pagina in Home Assistant, dus het werkt in de browser én
-in de Home Assistant-app, ook buitenshuis, met dezelfde login en meldingen.
+vegen tussen kamers). Het draait als gewone pagina in Home Assistant.
 
 <p>
   <img src="docs/startpagina.jpg" width="280" alt="Startpagina met de kamers in een carrousel">
